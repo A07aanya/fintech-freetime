@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3f4ef;
+  --color-sheet: #fbfbf8;
+  --color-ink: #1c2536;
+  --color-ink-2: #4a5468;
+  --color-ink-3: #7c8496;
+  --color-rule: #d8dbd2;
+  --color-rule-2: #e7e9e2;
+  --color-bahi: #a3122a;
+  --color-bahi-soft: #f6e4e6;
+  --color-thread: #b8862b;
+  --color-thread-soft: #f5ecd9;
+  --color-leaf: #1e6b4f;
+  --color-leaf-soft: #e1efe8;
+  --font-display: "Spectral", Georgia, serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+  --shadow-sheet: 0 1px 0 rgba(28, 37, 54, 0.04), 0 2px 6px -2px rgba(28, 37, 54, 0.08), 0 12px 32px -16px rgba(28, 37, 54, 0.18);
+  --shadow-lift: 0 1px 0 rgba(28, 37, 54, 0.05), 0 6px 14px -6px rgba(28, 37, 54, 0.16), 0 28px 60px -28px rgba(28, 37, 54, 0.32);
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-feature-settings: "tnum" 1, "lnum" 1; -webkit-font-smoothing: antialiased; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.display { font-family: var(--font-display); }
+
+/* The bahi-khata margin: a double red rule down the left of a ledger sheet. */
+.margin-rule { position: relative; }
+.margin-rule::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--m, 1.25rem); width: 3px;
+  border-left: 1px solid var(--color-bahi); border-right: 1px solid var(--color-bahi); opacity: .55; pointer-events: none;
+}
+@media (min-width: 640px) { .margin-rule::before { left: var(--m-sm, 2.25rem); } }
+.ruled { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 39px, var(--color-rule-2) 39px, var(--color-rule-2) 40px); }
+
+:focus-visible { outline: 2px solid var(--color-thread); outline-offset: 2px; border-radius: 3px; }
+::selection { background: var(--color-thread-soft); }
+
+@keyframes ink-in { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+.ink-stroke { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: ink-in .9s cubic-bezier(.6,.1,.2,1) forwards; }
+@media (prefers-reduced-motion: reduce) { .ink-stroke { animation: none; stroke-dashoffset: 0; } }
